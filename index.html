@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Claw My Heart</title>
+<meta name="description" content="A cozy pastel claw machine game, made just for you.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/machine.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="sky">
+  <span class="cloud cloud--a" aria-hidden="true"></span>
+  <span class="cloud cloud--b" aria-hidden="true"></span>
+  <span class="floaty-heart floaty-heart--a" aria-hidden="true">♡</span>
+  <span class="floaty-heart floaty-heart--b" aria-hidden="true">♡</span>
+</div>
+
+<header class="page-header">
+  <h1 class="page-title">Claw My Heart</h1>
+  <p class="page-subtitle">a tiny claw machine with our future pets</p>
+</header>
+
+<main class="stage">
+
+  <!-- ============ ARCADE MACHINE ============ -->
+  <section class="machine" id="machine" aria-label="Claw machine game">
+
+    <div class="machine__topper">
+      <span class="machine__topper-heart">♡</span>
+      <span class="machine__topper-text">CLAW MY HEART</span>
+      <span class="machine__topper-heart">♡</span>
+    </div>
+
+    <div class="machine__body">
+
+      <!-- screw decorations -->
+      <span class="screw screw--tl" aria-hidden="true"></span>
+      <span class="screw screw--tr" aria-hidden="true"></span>
+      <span class="screw screw--bl" aria-hidden="true"></span>
+      <span class="screw screw--br" aria-hidden="true"></span>
+
+      <div class="glass" id="glass">
+
+        <!-- soft ambient sparkles -->
+        <span class="sparkle sparkle--1" aria-hidden="true"></span>
+        <span class="sparkle sparkle--2" aria-hidden="true"></span>
+        <span class="sparkle sparkle--3" aria-hidden="true"></span>
+
+        <!-- play field: toys live here, positioned by JS -->
+        <div class="playfield" id="playfield">
+          <!-- toy elements injected by toys.js -->
+        </div>
+
+        <!-- claw rig: cable + claw travel on this track -->
+        <div class="claw-rig" id="clawRig">
+          <div class="claw-cable" id="clawCable"></div>
+          <div class="claw" id="claw">
+            <div class="claw__arm claw__arm--left"></div>
+            <div class="claw__arm claw__arm--right"></div>
+            <div class="claw__pivot"></div>
+          </div>
+        </div>
+
+        <div class="glass-reflection" aria-hidden="true"></div>
+      </div>
+
+      <div class="chute-band">
+        <div class="chute-glow" id="chuteGlow" aria-hidden="true"></div>
+        <span class="chute-label">prize chute</span>
+      </div>
+
+      <div class="collection-window" id="collectionWindow" aria-hidden="true">
+        <!-- landed toys animate through here briefly -->
+      </div>
+
+    </div>
+
+    <!-- ============ CONTROL PANEL ============ -->
+    <div class="control-panel">
+      <div class="control-panel__row">
+        <button class="icon-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute sound">
+          <span class="icon-btn__on">♪</span>
+          <span class="icon-btn__off">✕</span>
+        </button>
+
+        <div class="counter-pill" id="counterPill" aria-live="polite">
+          <span id="collectedCount">0</span>/<span id="totalCount">8</span> collected
+        </div>
+
+        <button class="icon-btn" id="collectionToggleBtn" type="button" aria-label="Open collection">🎀</button>
+        <button class="icon-btn icon-btn--danger" id="resetGameBtn" type="button" aria-label="Reset game">↺</button>
+      </div>
+
+      <div class="control-panel__row control-panel__row--main">
+        <button class="d-btn d-btn--left" id="btnLeft" type="button" aria-label="Move claw left">◀</button>
+
+        <button class="drop-btn" id="btnDrop" type="button" aria-label="Drop claw">
+          <span class="drop-btn__label">DROP</span>
+        </button>
+
+        <button class="d-btn d-btn--right" id="btnRight" type="button" aria-label="Move claw right">▶</button>
+      </div>
+
+      <button class="surprise-btn" id="surpriseBtn" type="button"> Pick for me</button>
+
+      <p class="hint-text" id="hintText">use ◀ ▶ to move · DROP to play</p>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION PANEL ============ -->
+  <section class="collection-panel" id="collectionPanel" aria-label="Your collection">
+    <div class="collection-panel__header">
+      <h2>your collection</h2>
+      <button class="text-btn" id="closeCollectionBtn" type="button" aria-label="Close collection">✕</button>
+    </div>
+    <div class="collection-grid" id="collectionGrid"></div>
+    <button class="text-btn text-btn--danger" id="resetBtn" type="button">reset everything</button>
+  </section>
+
+</main>
+
+<!-- ============ REWARD CARD OVERLAY ============ -->
+<div class="overlay" id="rewardOverlay" aria-hidden="true">
+  <div class="reward-card" id="rewardCard" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <div class="reward-card__sparkles" aria-hidden="true">
+      <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+    </div>
+    <p class="reward-card__eyebrow" id="rewardTitle">✨ you got it! ✨</p>
+    <div class="reward-card__toy" id="rewardToyImg"></div>
+    <p class="reward-card__name" id="rewardToyName"></p>
+    <p class="reward-card__message" id="rewardToyMessage"></p>
+    <button class="continue-btn" id="continueBtn" type="button">continue</button>
+  </div>
+</div>
+
+<!-- ============ MESSAGE VIEWER (revisit a toy's message) ============ -->
+<div class="overlay" id="viewerOverlay" aria-hidden="true">
+  <div class="reward-card" id="viewerCard" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <p class="reward-card__eyebrow" id="viewerTitle"></p>
+    <div class="reward-card__toy" id="viewerToyImg"></div>
+    <p class="reward-card__name" id="viewerToyName"></p>
+    <p class="reward-card__message" id="viewerToyMessage"></p>
+    <button class="continue-btn" id="viewerCloseBtn" type="button">close</button>
+  </div>
+</div>
+
+<!-- toast for gentle misses -->
+<div class="toast" id="missToast" aria-live="polite"></div>
+
+<footer class="page-footer">for kikie — press play whenever you like</footer>
+
+<!-- looping background music; src is set from CONFIG in audio.js so the
+     file path only needs to be changed in one place -->
+<audio id="bgMusic" loop preload="auto" style="display:none"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/toys.js"></script>
+<script src="js/claw.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* ============================================================
+   Keyframes used by GSAP-adjacent CSS classes + screen shake
+   ============================================================ */
+
+.machine.is-shaking {
+  animation: machineShake 0.4s ease;
+}
+@keyframes machineShake {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-2px, 1px); }
+  40%  { transform: translate(2px, -1px); }
+  60%  { transform: translate(-1px, 2px); }
+  80%  { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 14px;
+  z-index: 20;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine.is-shaking { animation: none; }
+}
